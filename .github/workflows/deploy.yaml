@@ -1,11 +1,11 @@
-# Promote website changes from main to staging for beta testing or prod for production.
+# Promote website changes from main to staging for beta testing or production for release.
 # Each branch deploys to its own Worker and GitHub environment.
 name: deploy
 
 on:
   push:
     branches:
-      - prod
+      - production
       - staging
   # Desktop releases use this to redeploy the corresponding website branch.
   workflow_dispatch:
@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   deploy:
-    if: ${{ github.ref == 'refs/heads/prod' || github.ref == 'refs/heads/staging' }}
+    if: ${{ github.ref == 'refs/heads/production' || github.ref == 'refs/heads/staging' }}
     runs-on: ubuntu-latest
     environment:
       name: ${{ github.ref_name == 'staging' && 'staging' || 'production' }}

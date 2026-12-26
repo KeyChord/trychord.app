@@ -51,7 +51,7 @@ When those originals change, run `bun run docs:import` from this directory to re
 
 ## Deployment
 
-Changes land on `main`. Push to `staging` to deploy `chord-website-staging` at **https://staging.trychord.app**, or to `prod` to deploy `chord-website` at **https://trychord.app**. The staging site links to the desktop beta downloads. The desktop release workflow redeploys the matching site after publishing.
+Changes land on `main`. Push to `staging` to deploy `chord-website-staging` at **https://staging.trychord.app**, or to `production` to deploy `chord-website` at **https://trychord.app**. The staging site links to the desktop beta downloads. The desktop release workflow redeploys the matching site after publishing.
 
 Each Worker version's message names its commit. To promote `main` to staging:
 
@@ -62,10 +62,10 @@ jj bookmark set staging -r main && jj git push -b staging
 To promote a tested staging commit to production:
 
 ```sh
-jj bookmark set prod -r staging && jj git push -b prod
+jj bookmark set production -r staging && jj git push -b production
 ```
 
-The workflow reads `CLOUDFLARE_API_TOKEN` from the GitHub environment for the deploy. The `staging` environment allows the `staging` branch and uses an Editor token scoped to `chord-website-staging`. CI uploads and deploys a Worker version under the existing staging custom domain. The `production` environment allows `prod`. To roll back a deployment, select the corresponding Worker and version in Cloudflare.
+The workflow reads `CLOUDFLARE_API_TOKEN` from the GitHub environment for the deploy. The `staging` environment allows the `staging` branch and uses an Editor token scoped to `chord-website-staging`. CI uploads and deploys a Worker version under the existing staging custom domain. The `production` environment allows the `production` branch. To roll back a deployment, select the corresponding Worker and version in Cloudflare.
 
 To deploy from your machine instead:
 
