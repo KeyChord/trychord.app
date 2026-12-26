@@ -153,6 +153,31 @@ const faqs = [
   },
 ];
 
+/**
+ * The version the download links serve. The page is prerendered at deploy time and Chord releases
+ * on its own schedule, so it's read when the page loads. The staging site links to beta builds,
+ * which this version doesn't describe, so it shows none.
+ */
+function useLatestVersion() {
+  const [version, setVersion] = useState<string | null>(null);
+  useEffect(() => {
+    if (isStagingSite) return;
+
+    const controller = new AbortController();
+    fetch("/api/latest-release", { signal: controller.signal })
+      .then((response) =>
+        response.ok ? (response.json() as Promise<{ version?: unknown }>) : null,
+      )
+      .then((body) => {
+        if (typeof body?.version === "string") setVersion(body.version);
+      })
+      // The line stays empty, and the download links work without it.
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
+  return version;
+}
+
 const chordHints = {
   d: "Download",
   e: "Empty",
@@ -242,6 +267,7 @@ export function Home() {
       });
     return () => controller.abort();
   }, []);
+  const version = useLatestVersion();
   const alternative = download === intel ? appleSilicon : intel;
   const scrollTo = (id: string) =>
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
@@ -427,6 +453,16 @@ export function Home() {
                 >
                   {isStagingSite ? "Download beta for Intel Macs" : "Download for Intel Macs"}
                 </a>
+                <p className="hero-version mt-2 text-xs">
+                  {version ? (
+                    <a
+                      href={releasesUrl}
+                      className="hero-download-note hover:underline underline-offset-2"
+                    >
+                      Version {version}
+                    </a>
+                  ) : null}
+                </p>
               </>
             ) : (
               <p className="hero-download-note text-sm">

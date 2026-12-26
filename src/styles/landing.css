@@ -2635,6 +2635,19 @@ html:has(.lp) body {
 .lp {
   --chord-hud-clearance: 13.5rem;
 }
+/* Filled in once the page has asked for the latest version; it keeps its line meanwhile. */
+.lp .hero-version {
+  min-height: 1rem;
+}
+.lp .hero-version a {
+  opacity: 0.85;
+  animation: lp-hero-version-in 0.3s ease-out;
+}
+@keyframes lp-hero-version-in {
+  from {
+    opacity: 0;
+  }
+}
 .lp .hero-download {
   margin-bottom: 5rem;
 }

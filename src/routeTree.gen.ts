@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as LlmsFullDottxtRouteImport } from './routes/llms-full[.]txt'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as PackagesRouteImport } from './routes/packages'
+import { Route as ApiLatestReleaseRouteImport } from './routes/api/latest-release'
 import { Route as ApiPackagesRouteImport } from './routes/api/packages'
 import { Route as ApiSearchRouteImport } from './routes/api/search'
 import { Route as DocsSplatRouteImport } from './routes/docs/$'
@@ -37,6 +38,11 @@ const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
 const PackagesRoute = PackagesRouteImport.update({
   id: '/packages',
   path: '/packages',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiLatestReleaseRoute = ApiLatestReleaseRouteImport.update({
+  id: '/api/latest-release',
+  path: '/api/latest-release',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPackagesRoute = ApiPackagesRouteImport.update({
@@ -70,6 +76,7 @@ export interface FileRoutesByFullPath {
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/packages': typeof PackagesRoute
+  '/api/latest-release': typeof ApiLatestReleaseRoute
   '/api/packages': typeof ApiPackagesRoute
   '/api/search': typeof ApiSearchRoute
   '/docs/$': typeof DocsSplatRoute
@@ -81,6 +88,7 @@ export interface FileRoutesByTo {
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/packages': typeof PackagesRoute
+  '/api/latest-release': typeof ApiLatestReleaseRoute
   '/api/packages': typeof ApiPackagesRoute
   '/api/search': typeof ApiSearchRoute
   '/docs/$': typeof DocsSplatRoute
@@ -93,6 +101,7 @@ export interface FileRoutesById {
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/packages': typeof PackagesRoute
+  '/api/latest-release': typeof ApiLatestReleaseRoute
   '/api/packages': typeof ApiPackagesRoute
   '/api/search': typeof ApiSearchRoute
   '/docs/$': typeof DocsSplatRoute
@@ -106,6 +115,7 @@ export interface FileRouteTypes {
     | '/llms-full.txt'
     | '/llms.txt'
     | '/packages'
+    | '/api/latest-release'
     | '/api/packages'
     | '/api/search'
     | '/docs/$'
@@ -117,6 +127,7 @@ export interface FileRouteTypes {
     | '/llms-full.txt'
     | '/llms.txt'
     | '/packages'
+    | '/api/latest-release'
     | '/api/packages'
     | '/api/search'
     | '/docs/$'
@@ -128,6 +139,7 @@ export interface FileRouteTypes {
     | '/llms-full.txt'
     | '/llms.txt'
     | '/packages'
+    | '/api/latest-release'
     | '/api/packages'
     | '/api/search'
     | '/docs/$'
@@ -140,6 +152,7 @@ export interface RootRouteChildren {
   LlmsFullDottxtRoute: typeof LlmsFullDottxtRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   PackagesRoute: typeof PackagesRoute
+  ApiLatestReleaseRoute: typeof ApiLatestReleaseRoute
   ApiPackagesRoute: typeof ApiPackagesRoute
   ApiSearchRoute: typeof ApiSearchRoute
   DocsSplatRoute: typeof DocsSplatRoute
@@ -175,6 +188,13 @@ declare module '@tanstack/react-router' {
       path: '/packages'
       fullPath: '/packages'
       preLoaderRoute: typeof PackagesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/latest-release': {
+      id: '/api/latest-release'
+      path: '/api/latest-release'
+      fullPath: '/api/latest-release'
+      preLoaderRoute: typeof ApiLatestReleaseRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/packages': {
@@ -220,6 +240,7 @@ const rootRouteChildren: RootRouteChildren = {
   LlmsFullDottxtRoute: LlmsFullDottxtRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
   PackagesRoute: PackagesRoute,
+  ApiLatestReleaseRoute: ApiLatestReleaseRoute,
   ApiPackagesRoute: ApiPackagesRoute,
   ApiSearchRoute: ApiSearchRoute,
   DocsSplatRoute: DocsSplatRoute,

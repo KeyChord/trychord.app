@@ -80,7 +80,7 @@ VITE_CHORD_CHANNEL=staging bun run deploy
 
 Nitro uses the `cloudflare_module` preset and generates `.output/server/wrangler.json` plus `.wrangler/deploy/config.json`. Shared Worker settings come from `wrangler.jsonc` and `vite.config.ts` selects the deployment target at build time. Wrangler follows the generated configuration.
 
-Pages, fonts, and client bundles are served as Cloudflare assets. Requests to `/docs` and `/docs/*` pass through the Worker first so Markdown content negotiation still works. Search, Markdown exports, and the LLM endpoints run on Workers. OG images use Takumi's WebAssembly backend, with no native add-ons in the deployment.
+Pages, fonts, and client bundles are served as Cloudflare assets. Requests to `/docs` and `/docs/*` pass through the Worker first so Markdown content negotiation still works. Search, Markdown exports, the LLM endpoints, and `/api/latest-release` run on Workers. The last one reads the version from the latest release's `latest.json` (the updater feed), caches it for five minutes, and fills in the version under the landing page's download links, so the page stays current when Chord releases without the site redeploying. OG images use Takumi's WebAssembly backend, with no native add-ons in the deployment.
 
 Useful checks after configuration changes:
 
